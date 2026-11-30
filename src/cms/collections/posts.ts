@@ -1,5 +1,5 @@
 import { fields, collection } from '@keystatic/core';
-import { block, wrapper } from '@keystatic/core/content-components';
+import { block, repeating, wrapper } from '@keystatic/core/content-components';
 
 export const posts = collection({
   label: 'Posts',
@@ -50,6 +50,19 @@ export const posts = collection({
         quote: wrapper({
           label: 'Quote',
           schema: { by: fields.text({ label: 'Who said it' }) },
+        }),
+        columns: repeating({
+          label: 'Columns',
+          children: ['column'],
+          schema: {},
+        }),
+        column: wrapper({
+          label: 'Column',
+          forSpecificLocations: true,
+          schema: {
+            width: fields.text({ label: 'Width', description: 'Its share of the row, out of 100. Leave empty to split the row evenly.' }),
+            align: fields.select({ label: 'Line up', options: [{ label: 'Top', value: 'top' }, { label: 'Middle', value: 'middle' }, { label: 'Bottom', value: 'bottom' }], defaultValue: 'top' }),
+          },
         }),
       },
     }),

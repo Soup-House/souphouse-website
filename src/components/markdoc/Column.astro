@@ -1,0 +1,20 @@
+---
+// One column of {% columns %}. width: its share of the row (out of 100, as
+// the newsletter editor sets it); without one, columns split the row evenly.
+// align: where its content sits when a column next to it is taller.
+interface Props { width?: string; align?: 'top' | 'middle' | 'bottom' }
+const { width, align } = Astro.props
+const share = Number(width) > 0 ? Number(width) : 1
+const justify = { middle: 'center', bottom: 'flex-end' }[align ?? ''] ?? 'flex-start'
+---
+<div class="post-column" style={`--share: ${share}; justify-content: ${justify}`}>
+  <slot />
+</div>
+
+<style>
+  .post-column { display: flex; flex-direction: column; min-width: 0; }
+  @media (width >= 40rem) { .post-column { flex: var(--share) 1 0%; } }
+  /* the column's own edges, not its first heading's or image's */
+  .post-column > :global(:first-child) { margin-top: 0; }
+  .post-column > :global(:last-child) { margin-bottom: 0; }
+</style>
