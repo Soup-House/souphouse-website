@@ -1,5 +1,5 @@
 import { fields, collection } from '@keystatic/core';
-import { block, wrapper } from '@keystatic/core/content-components';
+import { block, repeating, wrapper } from '@keystatic/core/content-components';
 
 export const posts = collection({
   label: 'Posts',
@@ -14,7 +14,7 @@ export const posts = collection({
       directory: "src/assets/images/posts",
       publicPath: "@assets/images/posts/",
     }),
-    imgAlt: fields.text({ label: 'Image Alt' }),
+    imageAlt: fields.text({ label: 'Featured image description (alt text)' }),
     content: fields.markdoc({
       label: "Content",
       options: {
@@ -31,7 +31,11 @@ export const posts = collection({
             title: fields.text({ label: 'Name' }),
             when: fields.text({ label: 'When' }),
             place: fields.text({ label: 'Place' }),
+            details: fields.text({ label: 'Description', multiline: true }),
             menu: fields.text({ label: 'Menu' }),
+            cost: fields.text({ label: 'Cost' }),
+            reserve: fields.text({ label: 'Reservation link' }),
+            tickets: fields.text({ label: 'Tickets link' }),
             signup: fields.text({ label: 'Signup link' }),
           },
         }),
@@ -46,6 +50,19 @@ export const posts = collection({
         quote: wrapper({
           label: 'Quote',
           schema: { by: fields.text({ label: 'Who said it' }) },
+        }),
+        columns: repeating({
+          label: 'Columns',
+          children: ['column'],
+          schema: {},
+        }),
+        column: wrapper({
+          label: 'Column',
+          forSpecificLocations: true,
+          schema: {
+            width: fields.text({ label: 'Width', description: 'Its share of the row, out of 100. Leave empty to split the row evenly.' }),
+            align: fields.select({ label: 'Line up', options: [{ label: 'Top', value: 'top' }, { label: 'Middle', value: 'middle' }, { label: 'Bottom', value: 'bottom' }], defaultValue: 'top' }),
+          },
         }),
       },
     }),

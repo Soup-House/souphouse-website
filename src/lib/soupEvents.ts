@@ -12,10 +12,18 @@ export interface SoupEvent {
   type: string
   start: string // ISO 8601 with offset, Soup House local time
   end: string | null
+  summary?: string | null // the description, plain text with line breaks
   menu: string | null
   location: string | null
   volunteers_wanted: boolean
   signup_url: string | null
+  flyer_url?: string | null // an image, public on the CRM
+  cost?: string | null // "Free", "$10 suggested donation"...
+  ticket_url?: string | null // tickets sold elsewhere (Zeffy)
+  reservations?: boolean // taking reservations (they may be full)
+  spots?: number | null // null: no limit
+  spots_left?: number | null // null: no limit
+  reserve_url?: string | null // null when not taking reservations, or full
 }
 
 export async function fetchSoupEvents(opts: { days?: number; id?: number } = {}): Promise<SoupEvent[]> {
@@ -32,10 +40,8 @@ export async function fetchSoupEvents(opts: { days?: number; id?: number } = {})
   return Array.isArray(data?.events) ? data.events : []
 }
 
-// "Thursday, December 10" and "6:30 PM", in Soup House time whatever the
-// visitor's (or the server's) timezone.
+// "Thursday, December 10", in Soup House time whatever the visitor's (or the
+// server's) timezone.
 const TZ = 'America/Chicago'
 export const eventDay = (iso: string) =>
   new Date(iso).toLocaleDateString('en-US', { timeZone: TZ, weekday: 'long', month: 'long', day: 'numeric' })
-export const eventTime = (iso: string) =>
-  new Date(iso).toLocaleTimeString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' })
